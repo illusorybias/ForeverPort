@@ -1,0 +1,10 @@
+.release/
+dist_release/
+curseforge_upload/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.tmp
+*.swp
+branding/shots/

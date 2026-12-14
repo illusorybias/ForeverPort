@@ -1,0 +1,31 @@
+# ForeverPort — Arcane Inn Network (WoW: Forever 1.60.1)
+
+**ForeverPort** is a 100% free, MIT-licensed, Blizzard TOS-compliant Arcane Inn Network built exclusively for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** by **IllusoryBias**.
+
+Connect **Arcane Hosts (Mages)** and **Friends of Mage (any class!)** resting inside ~60 official Azeroth Inns & Major Capitals with travelers holding a **Scroll of Liminal Passage** (`itemID: 213548`) — featuring two-way Uber `1–5 ★` ratings, passive trade gold verification, bounded Top-100 leaderboards, pure-Lua bar graphs, and zero-conflict `WOWEngine` Suite integration.
+
+## Key Features
+
+- **~60 Verified WoW: Forever Inns & Capitals:** Eastern Kingdoms, Kalimdor, **Zephras Isle** (`Shen'dar Village` & `Valanaar`), **The Riverglades** (`Farholde Keep` & `Rog'mar`), and **Mount Hyjal** (`Malorne's Retreat`) — plus automatic official rest-hub discovery that strictly excludes open-world Campfires, Tents, and Cozy Sleeping Bags.
+- **Arcane Host & Friend of Mage Roles:** Host as a Mage (`Arcane Host`) or any other class (`Friend of Mage`) with transparent in-game rates: **Free**, **Suggested Tip**, or **Listed Fee** (strictly in-game gold/silver only).
+- **6-Gate Official-Inn Auto-Accept:** Optional opt-in `AcceptGroup()` strictly gated on standing in an official Inn/Capital, out of combat/instance/group/LFG, a `15s` verified `"WHISPER"` addon nonce handshake, Uber minimum-star filtering, and strictly local Private Ignore (never broadcast). Auto-turns **OFF** the instant you leave the Inn.
+- **1-Click Traveler Flow:** Search & filter live hosts (`All` | `Free` | `Friend of Mage` | `4.0★+`), click **Request Port**, then click the hardware-safe **Cast Scroll** button (`/use item:213548`).
+- **Day-1 Passive Network Interop:** Uses a hidden faction-scoped background channel (`ForeverPortH` / `ForeverPortA`) plus an optional read-only `LibSharedScrollsNetwork-3.0` passive listener so you see active server hosts immediately.
+- **Two-Way Uber `1–5 ★` Ratings & Trade Gold Verification:** Mutual-nonce-bound ratings prevent spoofing; completing an in-game trade automatically highlights **`5 ★ (Trade Verified ✓)`**.
+- **Bounded Top-100 & Pure-Lua Graphs (`~45 KB` Hard Cap):** Lazy-initialized pooled `20`-row leaderboards (**Overview**, **Top 100 Hosts**, **Top 100 Travelers**, **Top Rated ★**, **Top Earners / Spenders**) and `12`-bar pure-Lua horizontal graphs (**By Class**, **By Race**, **Top Destinations**) with `0.00 ms` idle CPU.
+- **Zero-Taint Group Finder Side Tab & Dual Theme:** Anchors cleanly to `Blizzard_GroupFinder_VanillaStyle` (`LFGParentFrame`) with IllusoryBias Navy (`#0A192F`) & Gold (`#F5A623`) or Standard WoW styling.
+- **Zero-Conflict `IllusoryBiasHub` & `WOWEngine` Integration:** Works 100% standalone with its own round minimap icon, combines automatically when installed alongside `Snuggies` or `ForeverWaves`, and absorbs seamlessly into `WOWEngine` (`_G.WOWEngineModules["ForeverPort"]`).
+
+## Slash Commands
+
+- `/fp` or `/foreverport` — Toggle the Live Arcane Inn Network browser
+- `/fp stats` — Open Top-100 Leaderboards & Pure-Lua Bar Graphs
+- `/fp host` — Toggle Hosting in your current official Inn
+- `/fp free` — Switch your listed host rate to Free
+- `/fp separate` — Toggle keeping a separate standalone minimap icon
+- `/fp theme` — Toggle between IllusoryBias Navy & Gold and Standard WoW theme
+- `/fp help` — Print command list
+
+## License
+
+MIT License — see [LICENSE](LICENSE).

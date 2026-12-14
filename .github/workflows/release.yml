@@ -1,0 +1,39 @@
+name: Package & Publish ForeverPort to CurseForge (WoW Forever)
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify WoW Forever-only TOC (Interface 16001)
+        shell: bash
+        run: |
+          if ! grep -Eq "^## Interface:\s*16001\s*$" ForeverPort.toc; then
+            echo "ERROR: ForeverPort.toc must declare strictly '## Interface: 16001'"
+            grep -i "^## Interface" ForeverPort.toc || true
+            exit 1
+          fi
+          if grep -Eiq "^## Interface-(Mainline|Classic|Vanilla|BCC|TBC|Wrath|Cata|Mists):" ForeverPort.toc; then
+            echo "ERROR: Retail/Classic flavor Interface headers are not allowed in ForeverPort.toc"
+            exit 1
+          fi
+
+      - name: Package and Upload to CurseForge
+        uses: BigWigsMods/packager@v2
+        with:
+          args: -g 1.60.1
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}

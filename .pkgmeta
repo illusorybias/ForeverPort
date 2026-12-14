@@ -1,0 +1,13 @@
+package-as: ForeverPort
+enable-toc-creation: no
+
+ignore:
+  - .github
+  - .github/*
+  - .gitignore
+  - README.md
+  - CHANGELOG.md
+  - LAUNCH_READY.md
+  - LAUNCH_COPY.md
+  - branding
+  - branding/*
