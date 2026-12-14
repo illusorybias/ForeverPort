@@ -18,7 +18,8 @@ Connect **Arcane Hosts (Mages)** and **Friends of Mage (any class!)** resting in
 - **1-Click Traveler Flow:** Search & filter live hosts (`All` | `Free` | `Friend of Mage` | `4.0★+`), click **Request Port**, then click the hardware-safe **Cast Scroll** button (`/use item:213548`).
 - **Day-1 Passive Network Interop:** Uses a hidden faction-scoped background channel (`ForeverPortH` / `ForeverPortA`) plus an optional read-only `LibSharedScrollsNetwork-3.0` passive listener so you see active server hosts immediately.
 - **Two-Way Uber `1–5 ★` Ratings & Trade Gold Verification:** Mutual-nonce-bound ratings prevent spoofing; completing an in-game trade automatically highlights **`5 ★ (Trade Verified ✓)`**.
-- **Bounded Top-100 & Pure-Lua Graphs (`~45 KB` Hard Cap):** Lazy-initialized pooled `20`-row leaderboards (**Overview**, **Top 100 Hosts**, **Top 100 Travelers**, **Top Rated ★**, **Top Earners / Spenders**) and `12`-bar pure-Lua horizontal graphs (**By Class**, **By Race**, **Top Destinations**) with `0.00 ms` idle CPU.
+- **AFK-Free Hosting, Live AFK Tracking & Wild Goodwill Stats (v1.0.2):** Default-ON policy notice across the Full Window, Host Settings & LFG Embed: *"While AFK & Hosting in an Official Inn, all ports are automatically FREE and tracked in AFK Stats!"* Going `<AFK>` while hosting automatically switches your live beacon to **`FREE (AFK)`** (preserving your normal rate for when you return!), auto-whispers incoming riders, updates the Host Beacon Pill to `HOSTING (AFK - FREE)`, and pops a **Welcome Back! AFK Hosting Summary** toast upon returning. Includes 7 unlockable **AFK Goodwill Ranks** (`Novice Doorman` -> `Immortal Portal Deity`), **`AFK Heroes`** Top-100 leaderboard, Goodwill Gifted, Ports/Hr, Personal Record Streaks, 25-rider ring buffer, and 4 new zero-alloc pure-Lua bar graphs (**AFK 24h**, **AFK Inns**, **AFK vs Live**, **AFK Class**) — all strictly capped `<= 55 KB`!
+- **Bounded Top-100 & Pure-Lua Graphs (`<= 55 KB` Hard Cap):** Lazy-initialized pooled `20`-row leaderboards (**Overview**, **Top 100 Hosts**, **Top 100 Travelers**, **AFK Heroes**, **Top Rated ★**, **Top Earners / Spenders**) and `12`-bar pure-Lua horizontal graphs (**By Class**, **By Race**, **Top Inns**, **Portals**, **AFK 24h**, **AFK Inns**, **AFK vs Live**, **AFK Class**) with `0.00 ms` idle CPU.
 - **Zero-Taint Group Finder Native Embed & Side Tab:** Anchors cleanly below Blizzard's bottom-most `Looking For Group` side tab (zero overlap) and embeds a compact live Arcane Inn Network directly inside `LFGParentFrame`!
 - **Draggable On-Screen Host Beacon Pill:** Displays live Green/Cyan `HOSTING • <Inn> • <Rate>` (or Amber `PAUSED (Outside Inn)`) status on screen whenever hosting is active (Left-Click opens UI, Right-Click stops hosting, position persisted in `ForeverPortDB`).
 - **Zero-Conflict `IllusoryBiasHub` & `WOWEngine` Integration:** Works 100% standalone with its own round minimap icon, combines automatically when installed alongside `Snuggies` or `ForeverWaves`, and absorbs seamlessly into `WOWEngine` (`_G.WOWEngineModules["ForeverPort"]`).
@@ -27,7 +28,9 @@ Connect **Arcane Hosts (Mages)** and **Friends of Mage (any class!)** resting in
 
 - `/fp` or `/foreverport` — Toggle the Live Arcane Inn Network browser
 - `/fp stats` — Open Top-100 Leaderboards & Pure-Lua Bar Graphs
+- `/fp afkstats` — Open AFK Heroes Top-100 Leaderboard & AFK Goodwill Telemetry
 - `/fp host` — Toggle Hosting in your current official Inn
+- `/fp afkfree` — Toggle AFK While Hosting = Free Ports (default ON)
 - `/fp free` — Switch your listed host rate to Free
 - `/fp beacon` — Toggle the On-Screen Host Status Beacon Pill
 - `/fp fullname` — Toggle showing Full / 2nd Name (default OFF: single name only)

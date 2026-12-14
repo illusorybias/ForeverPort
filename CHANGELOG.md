@@ -2,6 +2,17 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.0.2 (2026-12-14 — AFK-Free Hosting, AFK Tracking & Wild Goodwill Analytics)
+
+- **Default "AFK While Hosting = FREE Ports" Notice & Live AFK Mode (`ForeverPortCore.lua`, `ForeverPortUI.lua`):**
+  - Added default-ON `settings.afkFreePorts = true` with a visible notice banner across BOTH `Live Mage Network` and `Host & Settings` (plus LFG Side Tab tooltip and `Host & Settings` checkbox / `/fp afkfree`): *"Notice: While AFK & Hosting in an Official Inn, all ports are automatically FREE and tracked in AFK Stats!"*
+  - Live `PLAYER_FLAGS_CHANGED` + `pcall(UnitIsAFK, "player")` detection automatically starts an AFK Hosting Session while hosting in an Official Inn, broadcasts your beacon as **`FREE (AFK)`** (`[AFK-FREE]` badge matched by the `Free` filter!) WITHOUT overwriting your normal saved fee/tip, updates the On-Screen Host Beacon Pill to **`HOSTING (AFK - FREE)`** with live AFK Hop counter, and auto-whispers incoming riders that the host is AFK and the port is FREE so riders auto-thank/leave cleanly.
+  - Returning from `<AFK>` (or stopping hosting / leaving the Inn) immediately restores your normal listed fee/tip, finalizes session stats, prints a crisp **Welcome Back! AFK Hosting Summary** in chat, and pops a dismissible **`ForeverPortAfkSummaryToast`** (`HIGH` strata, `SetToplevel(true)`, auto-hides on death) with **View AFK Stats** & **Dismiss**.
+- **Wild Bounded AFK & Goodwill Analytics (`ForeverPortCore.lua`, `ForeverPortStatsUI.lua`, hard cap `<= 55 KB`):**
+  - Tracks Lifetime AFK Ports Hosted, AFK Hours/Minutes, AFK Ports/Hr, Estimated Goodwill Gifted (normal listed rate or `20s` goodwill benchmark), Personal Best AFK Streak, Longest AFK Session, Active/Total AFK Sessions, Last AFK Session Recap, Rider AFK-Free Ports Taken & Gold Saved, plus bounded Inn (`<= 100`), 24-Hour (`0..23`), Class, Race, and 25-entry Recent AFK Rider ring buffer telemetry.
+  - Added 7 unlockable **AFK Goodwill Ranks**: `Novice Doorman` (`0`), `Sleepy Gatekeeper` (`1+`), `Innkeeper's Ghost` (`10+`), `Arcane Nightwatch` (`25+`), `AFK Archmage` (`50+`), `Eternal Leyline Saint` (`100+`), and `Immortal Portal Deity` (`250+`).
+  - Added **`AFK Heroes`** Top-100 leaderboard tab (`db.leaderboards.topAfkHeroes`, synced across peer beacons + self), upgraded **`Overview`** with the live AFK Goodwill Telemetry readout, added **`/fp afkstats`**, and added 4 new zero-alloc pure-Lua Bar Graph modes (**`AFK 24h`** chronological 2-hour buckets, **`AFK Inns`**, **`AFK vs Live`**, and class-colored **`AFK Class`**).
+
 ## 1.0.1.02 (2026-12-14 — Hotfix: Clickable Sortable Headers & Single/Full Name Dedupe — ERR-070)
 
 - **Clickable Sortable Column Headers (`ForeverPortUI.lua`):**

@@ -2,7 +2,7 @@
 ## Title: |cff00aeffForeverPort|r |cfff5a623[WoW Forever - IllusoryBias]|r
 ## Notes: Arcane Inn Network for Scroll of Liminal Passage (213548) featuring Arcane Host & Friend of Mage roles, ~60 official WoW: Forever Inns, two-way Uber 1-5 star ratings, trade gold verification, bounded Top-100 pure-Lua graphs, and a zero-taint Group Finder side tab. Exclusively for WoW: Forever (1.60.1 / Interface 16001). By IllusoryBias.
 ## Author: IllusoryBias
-## Version: 1.0.1.02
+## Version: 1.0.2
 ## Group: WOWEngine
 ## Category: Map & Minimap
 ## IconTexture: Interface\AddOns\ForeverPort\Media\ForeverPort-Icon
