@@ -30,6 +30,7 @@ Connect **Arcane Hosts (Mages)** and **Friends of Mage (any class!)** resting in
 - `/fp host` — Toggle Hosting in your current official Inn
 - `/fp free` — Switch your listed host rate to Free
 - `/fp beacon` — Toggle the On-Screen Host Status Beacon Pill
+- `/fp fullname` — Toggle showing Full / 2nd Name (default OFF: single name only)
 - `/fp separate` — Toggle keeping a separate standalone minimap icon
 - `/fp theme` — Toggle between IllusoryBias Navy & Gold and Standard WoW theme
 - `/fp help` — Print command list

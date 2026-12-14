@@ -2,6 +2,15 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.0.1.02 (2026-12-14 — Hotfix: Clickable Sortable Headers & Single/Full Name Dedupe — ERR-070)
+
+- **Clickable Sortable Column Headers (`ForeverPortUI.lua`):**
+  - Made every column header (`Destination Inn`, `Host`, `Role`, `Listed Rate`, `Rating`) clickable in the Full Window with crisp ASCII sort arrows (`[^]` / `[v]`, zero Unicode tofu boxes) toggling ASC ↔ DESC and persisted across live refreshes (`sortKey`, `sortAsc`).
+  - Added a synced clickable Sort Bar (`Inn` | `Host` | `Role` | `Fee` | `Rate`) right inside the native Looking For Group embedded panel (`ForeverPortLFGEmbedPanel`).
+- **Single vs. Full/2nd Name Deduplication & User Preference (`ERR-070` in `ForeverPortCore.lua` & `ForeverPortUI.lua`):**
+  - Normalized every live host key strictly to its single lowercase `baseName` while tracking `baseName`, `secondName`, `fullName`, and `wireName` internally — purging/merging any duplicate entries and capturing self echoes without ever creating a second row or showing `Request`/`Port` next to yourself.
+  - Added user preference **`Show Full / 2nd Name`** (`settings.showSecondName`, default `false` — single name only!) in `Host & Settings` + `/fp fullname` slash command; second/full names are only displayed when allowed by user preference.
+
 ## 1.0.1.01 (2026-12-14 — Hotfix: Fix ERR-067 Star Tofu Boxes, Checkbox Overlap, Realm Self-Echo & LFG Tab Order)
 
 - **Zero Tofu Boxes (`ForeverPortCore.lua`, `ForeverPortUI.lua`, `ForeverPortStatsUI.lua`):** Replaced all literal Unicode star/check/dash glyphs (`★`, `✓`, `—`, `•`) with WoW's crisp built-in gold star texture (`|TInterface\TargetingFrame\UI-RaidTargetingIcon_1:11:11|t`) and universal ASCII labels (`4+ Stars`, `0 Stars`, `Top Rated`, `OK`).
