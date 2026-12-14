@@ -2,6 +2,17 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.0.4 (2026-12-14 — 4-Step First-Time Host & Portal Seller Walkthrough)
+
+- **Interactive 4-Step First-Time Host & Portal Seller Walkthrough (`ForeverPortCore.lua`, `ForeverPortUI.lua`):**
+  - Added SavedVariables flag `settings.walkthroughSeen = false` so first-time users are automatically greeted by the non-blocking, draggable **`ForeverPortWalkthroughFrame`** (`HIGH` strata, `SetToplevel(true)`, `0` `DIALOG` conflicts, `0` non-ASCII tofu boxes) on their first open of `ForeverPort` or the `Looking For Group` embed (never in combat or while dead).
+  - **Step 1 — Welcome & Pick Your Role:** Overview of Traveler, Inn Host (`Friend of Mage` any class / `Arcane Host` Mage), and Mage Portal Seller modes with live interactive role quick-pick buttons (`Set: Friend of Mage (Any)` / `Set: Arcane Host (Mage)`).
+  - **Step 2 — How to Host an Official Inn (3 Easy Steps):** Grounded/resting Inn entry (flight-path auto-pause), rate selection (with AFK = FREE Goodwill notice), and `Start Inn Hosting` / Beacon Pill overview with live current-Inn readiness readout.
+  - **Step 3 — How to Sell Mage City Portals (3 Easy Steps):** Live detected Capital Portals & `Rune of Portals` (`itemID 17032`) bag count readout, rate/auto-accept setup, and `Sell City Portals` + `Looking For Group` buyer flow.
+  - **Step 4 — Safety, AFK Stats & Ready to Roll:** 6-Gate Auto-Accept, Min Traveler Rating, Local Private Ignore, AFK Goodwill Ranks & Top-100 Graphs, core slash commands, plus 1-click **`Open Host & Settings`**, context-aware **`Start Hosting Now`** (auto-enabled when grounded in an Official Inn), and **`Finish`** action buttons.
+  - Added **`? Guide`** button in the primary tab row, **`How to Host / Sell Guide`** button in `Host & Settings`, **`/fp guide`** / **`/fp walkthrough`** slash commands, and `ForeverPort Host Guide` in `IllusoryBiasHub` quick menu.
+  - Verified **`overlaps=0, overflows=0` (`TOTAL_ERRORS=0`)** across all 7 panels (`main`, `host`, `net`, `hostPrompt`, `walkthrough`, `stats`, `lfg`) via automated 2D bounding-box audit.
+
 ## 1.0.3 (2026-12-14 — Toggleable Inn / Capital Host Prompt Toast)
 
 - **Toggleable Inn / Capital Host Prompt Toast (`ForeverPortCore.lua`, `ForeverPortUI.lua`):**
