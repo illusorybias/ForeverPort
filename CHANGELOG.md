@@ -2,6 +2,14 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.0.2.02 (2026-12-14 — Hotfix: Pause Hosting on Flight Paths ERR-072 & Native Blizzard LFG Side Tabs)
+
+- **Fixed `ERR-072` Flight-Path Hosting Pause (`ForeverPortCore.lua`, `ForeverPortUI.lua`):**
+  - Added strict `IsBlockedInTransit()` guard checking `UnitOnTaxi("player")`, `IsFlying()`, and `UnitIsDeadOrGhost("player")`, wired directly to `PLAYER_CONTROL_LOST` and `PLAYER_CONTROL_GAINED` alongside `PLAYER_UPDATE_RESTING` / `ZONE_CHANGED*`.
+  - Boarding a flight path immediately pauses Hosting (`hostingPaused = true`, broadcasts offline `O|`, disables Auto-Accept, and updates the On-Screen Host Beacon Pill to amber **`PAUSED (On Flight Path)`**). Flying over an Official Inn can NEVER trigger Hosting; auto-resume requires being grounded (`not UnitOnTaxi`) AND actively resting (`IsResting()`) inside an Official Inn!
+- **Native Blizzard LFG Side Tab Geometry, Beveled Art & Seamless Switching (`ForeverPortUI.lua`):**
+  - Upgraded `_G.IllusoryBiasLFGSideTabs` (`rev = 2`) to dynamically measure Blizzard's real right-edge LFG side tabs (`width`, `height`, and exact vertical gap, fallback `46x48`, `5px` gap) and render matching dark beveled frames, scaled `0.72x` cropped icons, `ButtonHilight-Square` hover highlights, bright golden-yellow active border/glow, and zero-taint `HookScript("OnClick")` seamless switching across all native LFG tabs!
+
 ## 1.0.2.01 (2026-12-14 — Hotfix: Fix ERR-071 Host & Settings Layout Collision)
 
 - **Fixed `ERR-071` Widget Overlap in `Host & Settings` (`ForeverPortUI.lua`):**
