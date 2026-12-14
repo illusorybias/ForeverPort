@@ -2,6 +2,16 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.0.1 (2026-12-14 — Classic Mage Portal Sellers Mode, Waypoint Pinning & Top Portal Stats)
+
+- **Classic Mage `Portal Sellers` Mode (`ForeverPortCore.lua`, `ForeverPortUI.lua`):**
+  - Auto-detects all 6 verified WoW: Forever `1.60.1` Mage Group Portals via `IsSpellKnown`: Alliance (`Stormwind` `10059`, `Ironforge` `11416`, `Darnassus` `11419`) & Horde (`Orgrimmar` `11417`, `Undercity` `11418`, `Thunder Bluff` `11420`), plus live O(1) `Rune of Portals` (`17032`) bag count.
+  - Added `Sell City Portals` toggle (`/fp portal` or Host & Settings button) broadcasting city/subzone, `(mapID, x, y)`, known portal cities, runes, and in-game gold/silver rate on the hidden P2P channel.
+  - Added `All` | `Inns` | `Portals` | `Free` | `Friend` | `4★+` filters in both the Full Window and Native LFG Embed (`ForeverPortLFGEmbedPanel`), 1-click `Pin` (TomTom + native `C_Map.SetUserWaypoint`), 1-click `Request Portal` (`QP|` nonce whisper + `InviteUnit` + Seller 6-gate Auto-Accept), passive trade gold verification, and mutual-nonce `1–5 ★` ratings.
+  - Updated On-Screen Host Beacon Pill to clearly display `INN + PORTALS` or `PORTAL SELLER • <Zone> • <Rate>` when selling portals, and added mutual-yield coordination with `ForeverBarker` inside `Looking For Group`.
+- **Top Portal Sellers & Portal Cities Visual Graphs (`ForeverPortStatsUI.lua`):**
+  - Added `Top Portal Sellers` sub-tab under `Top Hosts` and `Portal Cities` pure-Lua bar graph under `Bar Graphs`.
+
 ## 1.0.0.01 (2026-12-14 — Hotfix: Fix ERR-066 Quick Menu Recursion, Native LFG Embed & Host Beacon Pill)
 
 - **Fixed `[WOWEngine] Quick Menu error: error in error handling` (`ERR-066` in `ForeverPortCore.lua`):**
