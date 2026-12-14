@@ -2,6 +2,14 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.0.3 (2026-12-14 — Toggleable Inn / Capital Host Prompt Toast)
+
+- **Toggleable Inn / Capital Host Prompt Toast (`ForeverPortCore.lua`, `ForeverPortUI.lua`):**
+  - Added default-ON SavedVariables setting `settings.promptHostOnInnEnter = true`, **`Prompt to Host on Inn / Capital Entry`** checkbox in `Host & Settings`, and **`/fp prompt`** slash command to toggle ON/OFF anytime.
+  - Entering an Official Inn or Capital City while grounded, resting (`IsResting()`), out of combat, and not hosting pops a themed, draggable `ForeverPortHostPromptToast` (`HIGH` strata, `SetToplevel(true)`) with **3 crisp actions**: **`Host Now`** (opens Inn hosting immediately), **`Not Now`** (15m per-inn debounce, resets immediately at a different Inn/Capital), and **`Turn Off`** (disables prompt cleanly).
+  - Strictly respects `IsBlockedInTransit()` (never prompts on flight paths, flying, or dead) and auto-hides immediately upon leaving the Inn/Capital, starting hosting, boarding a flight path, or dying.
+  - Expanded `ForeverPortMainFrame` (`548px` -> `574px`, `hostPanel` `648x418`) and verified **`overlaps=0, overflows=0`** via automated 2D bounding-box audit across all panels.
+
 ## 1.0.2.03 (2026-12-14 — Emergency Hotfix: Preserve Full Space-Separated wireName on Whisper/Invite — ERR-073)
 
 - **Fixed `ERR-073` (`No player named '<FirstWord>' is currently playing.` on Two-Word WoW: Forever Character Names in `ForeverPortCore.lua`):**
