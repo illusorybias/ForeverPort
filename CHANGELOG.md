@@ -2,6 +2,13 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.0.2.03 (2026-12-14 — Emergency Hotfix: Preserve Full Space-Separated wireName on Whisper/Invite — ERR-073)
+
+- **Fixed `ERR-073` (`No player named '<FirstWord>' is currently playing.` on Two-Word WoW: Forever Character Names in `ForeverPortCore.lua`):**
+  - Fixed `ParseNameParts()` / `NormalizeName()` to strip ONLY `-Realm` while preserving full space-separated character names (`"Blood Moon-Forever"` -> `wireName = "Blood Moon"`, NEVER `"Blood"`!) across `SendChatMessage`, `SendAddonMessage`, `InviteUnit`, `/targetexact`, `RequestPort`, `RequestPortal`, handshakes, trades, and ratings.
+  - Keyed remote directory entries by `wireName:lower()` so two distinct players sharing a first word (e.g., `"Blood Fang"` vs. `"Blood Moon"`) NEVER overwrite each other, while adding a compact `UnitGUID("player")` tag (`H|` field `16`, `P|` field `15`) for collision-free self-echo deduplication.
+  - Strictly separated visual display (`GetDisplayName(entry)`) from routing (`entry.wireName`).
+
 ## 1.0.2.02 (2026-12-14 — Hotfix: Pause Hosting on Flight Paths ERR-072 & Native Blizzard LFG Side Tabs)
 
 - **Fixed `ERR-072` Flight-Path Hosting Pause (`ForeverPortCore.lua`, `ForeverPortUI.lua`):**
