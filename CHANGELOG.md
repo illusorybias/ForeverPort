@@ -2,6 +2,12 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.0.2.01 (2026-12-14 — Hotfix: Fix ERR-071 Host & Settings Layout Collision)
+
+- **Fixed `ERR-071` Widget Overlap in `Host & Settings` (`ForeverPortUI.lua`):**
+  - Expanded `ForeverPortMainFrame` height (`498px` -> `548px`, `hostPanel` `648x392`) and anchored the Local Private Ignore controls (`EditBox`, `Add Ignore`, `Remove`, `ignoreStatus`) cleanly below `Min Traveler Rating` & `Theme` via strict `TOPLEFT` layout coordinates.
+  - Verified mathematically via automated 2D bounding-box audit across `mainFrame`, `netPanel`, `hostPanel`, and `statsFrame`: **`0` overlapping widgets** and **`0` panel overflows** (`>= 8px` vertical / `>= 10px` horizontal clearances).
+
 ## 1.0.2 (2026-12-14 — AFK-Free Hosting, AFK Tracking & Wild Goodwill Analytics)
 
 - **Default "AFK While Hosting = FREE Ports" Notice & Live AFK Mode (`ForeverPortCore.lua`, `ForeverPortUI.lua`):**
