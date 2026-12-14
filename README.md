@@ -18,7 +18,8 @@ Connect **Arcane Hosts (Mages)** and **Friends of Mage (any class!)** resting in
 - **Day-1 Passive Network Interop:** Uses a hidden faction-scoped background channel (`ForeverPortH` / `ForeverPortA`) plus an optional read-only `LibSharedScrollsNetwork-3.0` passive listener so you see active server hosts immediately.
 - **Two-Way Uber `1–5 ★` Ratings & Trade Gold Verification:** Mutual-nonce-bound ratings prevent spoofing; completing an in-game trade automatically highlights **`5 ★ (Trade Verified ✓)`**.
 - **Bounded Top-100 & Pure-Lua Graphs (`~45 KB` Hard Cap):** Lazy-initialized pooled `20`-row leaderboards (**Overview**, **Top 100 Hosts**, **Top 100 Travelers**, **Top Rated ★**, **Top Earners / Spenders**) and `12`-bar pure-Lua horizontal graphs (**By Class**, **By Race**, **Top Destinations**) with `0.00 ms` idle CPU.
-- **Zero-Taint Group Finder Side Tab & Dual Theme:** Anchors cleanly to `Blizzard_GroupFinder_VanillaStyle` (`LFGParentFrame`) with IllusoryBias Navy (`#0A192F`) & Gold (`#F5A623`) or Standard WoW styling.
+- **Zero-Taint Group Finder Native Embed & Side Tab:** Anchors cleanly below Blizzard's bottom-most `Looking For Group` side tab (zero overlap) and embeds a compact live Arcane Inn Network directly inside `LFGParentFrame`!
+- **Draggable On-Screen Host Beacon Pill:** Displays live Green/Cyan `HOSTING • <Inn> • <Rate>` (or Amber `PAUSED (Outside Inn)`) status on screen whenever hosting is active (Left-Click opens UI, Right-Click stops hosting, position persisted in `ForeverPortDB`).
 - **Zero-Conflict `IllusoryBiasHub` & `WOWEngine` Integration:** Works 100% standalone with its own round minimap icon, combines automatically when installed alongside `Snuggies` or `ForeverWaves`, and absorbs seamlessly into `WOWEngine` (`_G.WOWEngineModules["ForeverPort"]`).
 
 ## Slash Commands
@@ -27,6 +28,7 @@ Connect **Arcane Hosts (Mages)** and **Friends of Mage (any class!)** resting in
 - `/fp stats` — Open Top-100 Leaderboards & Pure-Lua Bar Graphs
 - `/fp host` — Toggle Hosting in your current official Inn
 - `/fp free` — Switch your listed host rate to Free
+- `/fp beacon` — Toggle the On-Screen Host Status Beacon Pill
 - `/fp separate` — Toggle keeping a separate standalone minimap icon
 - `/fp theme` — Toggle between IllusoryBias Navy & Gold and Standard WoW theme
 - `/fp help` — Print command list

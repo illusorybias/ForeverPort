@@ -2,6 +2,16 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.0.0.01 (2026-12-14 — Hotfix: Fix ERR-066 Quick Menu Recursion, Native LFG Embed & Host Beacon Pill)
+
+- **Fixed `[WOWEngine] Quick Menu error: error in error handling` (`ERR-066` in `ForeverPortCore.lua`):**
+  - Eliminated mutual infinite recursion between `FP:UpdateCurrentInn()` (`L664`) and `FP:StartHosting()` (`L717`) when `autoHostInInn` was enabled inside an official Inn by adding hard `_updatingInn` / `_startingHost` / `skipAutoHost` guards and a bounded `_notifyDepth` guard on `FP:NotifyUI()`.
+- **Zero-Overlap LFG Side Tab & Direct In-Frame Native `Looking For Group` Embed (`ForeverPortUI.lua`):**
+  - Replaced the hardcoded `y = -118` tab anchor (which overlapped Blizzard's right-edge LFG side tabs) with dynamic bottom-most tab detection (`PositionLFGSideTab` anchoring strictly below `_G.LFGParentFrameTab2` / right-edge children, fallback `y = -162`, plus post-layout `OnShow` re-anchor).
+  - Clicking the `ForeverPort` side tab now opens a sleek, zero-taint native `ForeverPortLFGEmbedPanel` directly inside `LFGListingFrame.Inset` / `LFGBrowseFrame.Inset` (with 7 compact 2-line host cards, Search, Filters, `Host Inn`, `Top-100`, `Full Window`, and 1-click hardware `Cast Scroll`) that automatically hides when any other Blizzard LFG tab is clicked or `LFGParentFrame` closes.
+- **Draggable On-Screen Live Host Status Beacon Pill (`ForeverPortUI.lua` & `ForeverPortCore.lua`):**
+  - Added a compact, Dual-Themed, `HIGH`-strata draggable Host Beacon Pill (`ForeverPortHostBeaconPill`, position saved in `ForeverPortDB.settings.beaconPos`, `0.00 ms` idle CPU) displaying live Green/Cyan `HOSTING • <Inn> • <Rate>` + `<Role> • Hops • ★` or Amber `PAUSED (Outside Inn)`. Left-Click opens ForeverPort, Right-Click turns Hosting OFF, plus Settings checkbox and `/fp beacon` toggle.
+
 ## 1.0.0 (2026-12-14)
 
 - **Initial Full Release (`Interface 16001`):**
