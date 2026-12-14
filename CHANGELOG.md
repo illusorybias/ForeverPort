@@ -2,6 +2,13 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.0.4.01 (2026-12-14 — Hotfix: Fix Host Beacon Pill 3rd-Line Wrap Overflow — ERR-077)
+
+- **Fixed `ERR-077` Host Beacon Pill Text Wrap Overflow (`ForeverPortCore.lua`, `ForeverPortUI.lua`):**
+  - Locked both `line1` and `line2` of `ForeverPortHostBeaconPill` to strict single-line rendering (`SetWordWrap(false)`, `SetMaxLines(1)`, `SetNonSpaceWrap(false)`, pcall-safe) and expanded pill height to `42px` so text can NEVER wrap onto a 3rd line or clip the bottom gold border.
+  - Shortened transit/paused sublines (`Auto-resumes when landed in an Inn`, `Auto-resumes when alive in an Inn`, `Step into an Official Inn to resume`) and added explicit `PAUSED_FLYING` / `PAUSED_DEAD` beacon states.
+  - Added dynamic auto-fit pill width (`264px`..`360px` via `GetUnboundedStringWidth` / `GetStringWidth` + `48px` padding) so every state — including long Inn names like `Rog'mar (The Riverglades)`, `HOSTING (AFK - FREE)`, and `PAUSED (On Flight Path)` — fits cleanly with balanced left/right padding.
+
 ## 1.0.4 (2026-12-14 — 4-Step First-Time Host & Portal Seller Walkthrough)
 
 - **Interactive 4-Step First-Time Host & Portal Seller Walkthrough (`ForeverPortCore.lua`, `ForeverPortUI.lua`):**
