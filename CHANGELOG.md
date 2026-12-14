@@ -2,6 +2,13 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.0.1.01 (2026-12-14 — Hotfix: Fix ERR-067 Star Tofu Boxes, Checkbox Overlap, Realm Self-Echo & LFG Tab Order)
+
+- **Zero Tofu Boxes (`ForeverPortCore.lua`, `ForeverPortUI.lua`, `ForeverPortStatsUI.lua`):** Replaced all literal Unicode star/check/dash glyphs (`★`, `✓`, `—`, `•`) with WoW's crisp built-in gold star texture (`|TInterface\TargetingFrame\UI-RaidTargetingIcon_1:11:11|t`) and universal ASCII labels (`4+ Stars`, `0 Stars`, `Top Rated`, `OK`).
+- **Fixed `Host & Settings` Checkbox Overlap (`ForeverPortUI.lua`):** Shortened left-column labels (`LibSharedScrollsNetwork-3.0 Interop` with full tooltip, `Auto-Thank & Leave on Free Rides`, `Group Finder Side Tab & Embed`) and shifted the right column to `x = 360` for generous `>= 60 px` clearance.
+- **Fixed Duplicate Self-Entry With Realm Suffix (`ForeverPortCore.lua`):** Upgraded `NormalizeName()` to strip realm suffixes separated by either `-` or whitespace (`Illusorybias-Lockherbmine` / `Illusorybias Lockherbmine`) and added case-insensitive `IsSelfName()` deduplication so your own P2P echoes are never listed twice.
+- **Zero-Race Ordered LFG Side Tab Stacking (`ForeverPortUI.lua`):** Introduced shared `_G.IllusoryBiasLFGSideTabs` + `_G.IllusoryBiasLayoutLFGSideTabs()` (`ForeverPort` `order = 1`, `ForeverBarker` `order = 2`) so both side tabs stack cleanly below Blizzard's bottom-most native LFG tab regardless of alphabetical addon load order!
+
 ## 1.0.1 (2026-12-14 — Classic Mage Portal Sellers Mode, Waypoint Pinning & Top Portal Stats)
 
 - **Classic Mage `Portal Sellers` Mode (`ForeverPortCore.lua`, `ForeverPortUI.lua`):**
