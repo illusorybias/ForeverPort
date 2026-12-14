@@ -2,6 +2,14 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.0.4.02 (2026-12-14 — P0 Hotfix: Passive Trade Gold Verification & 300s Post-Arrival Window — ERR-081)
+
+- **Fixed `ERR-081` Passive Trade Gold Not Tracked on Either Character (`ForeverPortCore.lua`):**
+  - **Eliminated `TRADE_CLOSED` Zero-Wipe Race:** Locked `playerCopper` / `targetCopper` snapshots on `TRADE_ACCEPT_UPDATE(1, 1)` (also supporting boolean `true`) and set `tradeState.closed = true` immediately on `TRADE_CLOSED` so post-close zero resets from `TRADE_MONEY_CHANGED` / `TRADE_ACCEPT_UPDATE(0, 0)` can NEVER wipe captured copper before `UI_INFO_MESSAGE(errType, "Trade complete.")` arrives!
+  - **Expanded Trade Event & Name Coverage:** Registered `TRADE_PLAYER_ITEM_CHANGED` and `TRADE_TARGET_ITEM_CHANGED`, resolved full space-separated partner names via `UnitFullName("NPC")` / `UnitName("NPC")` / `TradeFrameRecipientNameText` / `target` (preserving spaces like `"Blood Countess"`), checked BOTH `arg2` and `arg1` on `UI_INFO_MESSAGE`, and added a `0.35s` `TRADE_CLOSED` fallback commit (with `committed` + `seq` guards preventing double-counting).
+  - **300-Second `recentInteractions` Window + Manual-Accept Host Recovery + Live Directory Match:** Matches trades within 5 minutes of arrival/completion (even after leaving party or when Host accepted manually with Auto-Accept OFF!), updates BOTH `goldSpentCopper`/`paidRides` (or `goldEarnedCopper`/`paidHostedRides`) AND BOTH `topSpenders` & `topEarners` leaderboards, and prints verified chat confirmation immediately.
+  - **Protected Paid/Tip Rides From Premature Auto-Leave:** Tightened `autoThankLeave` strictly to `FREE` / `AFK-FREE` rides so `TIP` and `FIXED` rides never auto-leave before payment trades complete.
+
 ## 1.0.4.01 (2026-12-14 — Hotfix: Fix Host Beacon Pill 3rd-Line Wrap Overflow — ERR-077)
 
 - **Fixed `ERR-077` Host Beacon Pill Text Wrap Overflow (`ForeverPortCore.lua`, `ForeverPortUI.lua`):**
