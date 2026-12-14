@@ -9,6 +9,7 @@
 ## SavedVariables: ForeverPortDB
 ## OptionalDeps: WOWEngine
 ## AddonCompartmentFunc: ForeverPort_OnAddonCompartmentClick
+## X-Curse-Project-ID: 1874018
 
 IllusoryBiasHub.lua
 ForeverPortInns.lua

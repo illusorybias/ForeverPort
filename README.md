@@ -1,6 +1,11 @@
 # ForeverPort — Arcane Inn Network (WoW: Forever 1.60.1)
 
+[![CurseForge](https://img.shields.io/badge/CurseForge-1874018-f16436?logo=curseforge)](https://www.curseforge.com/wow/addons/foreverport) [![WoW: Forever](https://img.shields.io/badge/WoW%3A%20Forever-1.60.1%20(16001)-00aeff)](https://www.curseforge.com/wow/addons/foreverport) [![License: MIT](https://img.shields.io/badge/License-MIT-f5a623)](LICENSE)
+
 **ForeverPort** is a 100% free, MIT-licensed, Blizzard TOS-compliant Arcane Inn Network built exclusively for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** by **IllusoryBias**.
+
+- **CurseForge:** [ForeverPort on CurseForge (`1874018`)](https://www.curseforge.com/wow/addons/foreverport)
+- **GitHub:** [illusorybias/ForeverPort](https://github.com/illusorybias/ForeverPort)
 
 Connect **Arcane Hosts (Mages)** and **Friends of Mage (any class!)** resting inside ~60 official Azeroth Inns & Major Capitals with travelers holding a **Scroll of Liminal Passage** (`itemID: 213548`) — featuring two-way Uber `1–5 ★` ratings, passive trade gold verification, bounded Top-100 leaderboards, pure-Lua bar graphs, and zero-conflict `WOWEngine` Suite integration.
 
