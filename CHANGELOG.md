@@ -2,6 +2,14 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.1.0 (2026-12-15 — Searchable Opt-In On-Call Inn Runners DB & 5-Step Guide — FU-106)
+
+- **Searchable Opt-In "On-Call Inn Runners" Database (`ForeverPortCore.lua`, `ForeverPortUI.lua`, `ForeverPortInns.lua` — `FU-106`):**
+  - **Strict Opt-In Directory (`ForeverPortDB.onCallDB`, default `OFF`, capped at `250` entries with LRU + 7-day stale pruning):** Players who opt in advertise their auto-detected Hearthstone (`GetBindLocation()`), preferred Inn coverage (`All Inns`, `Kalimdor`, `Eastern Kingdoms`, `Capital Cities`, or custom Inns/Zones), short note, default fee/tip (`Free / Tips` or Gold/Silver), and live status (`ONLINE`, auto-`BUSY` in combat/instance/AFK/dead, or `SEEN Xm/Xh AGO`). Opting out immediately broadcasts `OCO` so peers remove you right away.
+  - **Dedicated `On-Call Runners` Tab & LFG Embed Quick Button (`/fp oncall`):** Instant search across runner name, zone, Hearthstone, coverage, and note; stackable quick filters (`Online`, `Free/Tip`, `4+ Stars`); clickable `ASC`/`DESC` sortable headers (`Runner`, `Status / Zone`, `Hearth & Inns`, `Fee`, `Rating`); scrollable faction-filtered **Target Inn Picker** dropdown (`ForeverPortInns.lua`); and hardware-click **`Message`** whisper (`60s` per-target anti-spam cooldown, respects local Private Ignore, preserves multi-word WoW: Forever character names).
+  - **Runner Incoming Request Toast (`ForeverPortOnCallToast`):** When opted in, incoming `[ForeverPort] On-Call Inn Request:` whispers pop a draggable, dual-theme `HIGH`-strata toast with 3 hardware-click actions: **`On My Way!`** (whispers caller), **`Pin Inn`** (native map waypoint / TomTom bridge), and **`Decline`**.
+  - **Upgraded 5-Step Interactive Guide (`ForeverPortWalkthroughFrame` + `FP:ShowGuide(step)`):** Added Step 4 covering On-Call Inn Runners with live opt-in toggle & quick-open button, exposed `ForeverPort:ShowGuide(step)` for `WOWEngine`'s Core Tutorial Hub, and guarded auto-open cleanly when hosted inside `WOWEngine` (`zero` login/hub popup spam!).
+
 ## 1.0.4.03 (2026-12-15 — Hotfix: Thunder Bluff & Capital Flight-Path Landing Auto-Resume — ERR-090)
 
 - **Fixed `ERR-090` ForeverPort Not Auto-Resuming Hosting When Landing Off Flight Path in Thunder Bluff (`ForeverPortCore.lua`, `ForeverPortInns.lua`):**
