@@ -2,6 +2,13 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.0.4.03 (2026-12-15 — Hotfix: Thunder Bluff & Capital Flight-Path Landing Auto-Resume — ERR-090)
+
+- **Fixed `ERR-090` ForeverPort Not Auto-Resuming Hosting When Landing Off Flight Path in Thunder Bluff (`ForeverPortCore.lua`, `ForeverPortInns.lua`):**
+  - **Eliminated `16001` (`12.0` Engine) `PLAYER_CONTROL_GAINED` / `UnitOnTaxi` / `IsResting()` Settle Race:** Added bounded post-landing `C_Timer.After` settle checks (`0.25s`, `0.75s`, `1.5s`, `3.0s`) on `PLAYER_CONTROL_GAINED` & zone/resting transitions PLUS a lightweight `1.5s` `pauseWatchTicker` active ONLY while flight/dead-paused (`0.00 ms` idle CPU when active or stopped!) so landing at Thunder Bluff or any capital/inn flight pad ALWAYS flips cleanly from `PAUSED (On Flight Path)` -> active `HOSTING`, re-enables auto-accept, and broadcasts a fresh host beacon!
+  - **Added 3.5s Touchdown Grace & Outdoor-Inn Flight Promotion:** Preserved `FLIGHT_PATH` pause state across the brief post-touchdown `IsResting()` tick (zero flicker to `OUTSIDE_INN`) and promoted hosting auto-stopped on walking out of an outdoor Inn doorway directly to a Flight Master within `90s` (strictly cleared on manual Stop Hosting) so outdoor-inn -> capital flights auto-resume seamlessly too.
+  - **Hardened Thunder Bluff & All 6 Capital Flight-Pad Detection + `16001` Secret-Value Guards:** Added `Central Rise`, `Wind Rider Roost`, `High Rise`, `Middle Rise`, `Skyway`, and all 6 capital districts to `STATIC_INNS`, updated `Pass 2` capital matching to resolve by `mapID` (`1456` Thunder Bluff, etc.) even when zone text lags, fixed empty `GetRealZoneText()` fallback to `GetZoneText()`, and wrapped `UnitOnTaxi` / `IsFlying` / `UnitIsDeadOrGhost` / `IsResting` / zone APIs with `issecretvalue` + `pcall` shields.
+
 ## 1.0.4.02 (2026-12-14 — P0 Hotfix: Passive Trade Gold Verification & 300s Post-Arrival Window — ERR-081)
 
 - **Fixed `ERR-081` Passive Trade Gold Not Tracked on Either Character (`ForeverPortCore.lua`):**
