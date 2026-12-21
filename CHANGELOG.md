@@ -2,6 +2,13 @@
 
 All notable changes to **ForeverPort** for **World of Warcraft: Forever (`1.60.1` / `Interface 16001`)** are documented here.
 
+## 1.1.0.01 (2026-12-20 — Hotfix: Eliminate Combat Lockdown Close/Drag Blocks on All ForeverPort Windows — ERR-100)
+
+- **Fixed `ERR-100` (ForeverPort Window Unable to Close or Drag in Combat — `ForeverPortCore.lua`, `ForeverPortUI.lua`):**
+  - **Root Cause Eliminated:** Previously, three `SecureActionButtonTemplate` buttons (`ForeverPortCastScrollBtn`, `ForeverPortLFGCastScrollBtn`, `ForeverPortToastTargetBtn`) were parented directly to `ForeverPortMainFrame`, `ForeverPortLFGEmbedPanel` (and thus Blizzard's `LFGParentFrame`), and `ForeverPortArrivalToast`. In WoW's frame engine, parenting a secure button implicitly protects its entire ancestor chain, blocking `Hide()`, `Show()`, `StartMoving()`, Escape (`UISpecialFrames`), `/fp`, and LFG close during combat lockdown.
+  - **UIParent State-Driven Secure Overlays:** Replaced all three child secure buttons with plain insecure `UIPanelButtonTemplate` slot buttons (`castScrollSlotBtn`, `castSlotBtn`, `targetSlotBtn`) and moved all three `SecureActionButtonTemplate` buttons onto **`UIParent`** lazily (strictly when `not InCombatLockdown()`), positioned cleanly over their slots via `AnchorOverlayToSlot` (scale-aware `UIParent` coordinates so zero parent OR anchor taint touches any window!) with Blizzard's native `RegisterStateDriver(btn, "visibility", "[combat] hide; show")` hiding them automatically on combat start.
+  - **100% Combat-Safe Close, Escape, Slash, LFG & Drag:** Added `COMBAT_STARTED` notification on `PLAYER_REGEN_DISABLED`, wired `FP:SyncSecureActionOverlays()` across window `OnShow`/`OnHide`/`OnDragStart`/`OnDragStop`, `RefreshMainUI`, `RefreshLFGEmbedPanel`, `ShowArrivalToast`, `SCROLL_UPDATED`, `COMBAT_STARTED`, and `COMBAT_ENDED` (lazily materializing deferred overlays and applying pending `/targetexact` macros upon leaving combat), added `ForeverPortArrivalToast` to `UISpecialFrames`, and enabled clicking the LFG side tab in combat to close an open embed panel cleanly.
+
 ## 1.1.0 (2026-12-15 — Searchable Opt-In On-Call Inn Runners DB & 5-Step Guide — FU-106)
 
 - **Searchable Opt-In "On-Call Inn Runners" Database (`ForeverPortCore.lua`, `ForeverPortUI.lua`, `ForeverPortInns.lua` — `FU-106`):**
