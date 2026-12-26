@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: |cff00aeffForeverPort|r |cfff5a623[WoW Forever - IllusoryBias]|r
-## Notes: Arcane Inn Network for Scroll of Liminal Passage (213548) featuring Arcane Host & Friend of Mage roles, ~60 official WoW: Forever Inns, two-way Uber 1-5 star ratings, trade gold verification, bounded Top-100 pure-Lua graphs, and a zero-taint Group Finder side tab. Exclusively for WoW: Forever (1.60.1 / Interface 16001). By IllusoryBias.
+## Notes: Arcane Inn Network for Scroll of Liminal Passage (213548) featuring out-of-the-box cross-addon bridges (Shared Scroll Network LSSN-3.0, MageLink, Portaxi, PortalTaxi & Liminal Passage), Arcane Host & Friend of Mage roles, ~60 official WoW: Forever Inns, two-way Uber 1-5 star ratings, trade gold verification, bounded Top-100 pure-Lua graphs, and a zero-taint Group Finder side tab. Exclusively for WoW: Forever (1.60.1 / Interface 16001). By IllusoryBias.
 ## Author: IllusoryBias
-## Version: 1.1.0.01
+## Version: 1.2.0
 ## Group: WOWEngine
 ## Category: Map & Minimap
 ## IconTexture: Interface\AddOns\ForeverPort\Media\ForeverPort-Icon
@@ -11,6 +11,8 @@
 ## AddonCompartmentFunc: ForeverPort_OnAddonCompartmentClick
 ## X-Curse-Project-ID: 1874018
 
+Libs\LibSharedScrollsNetwork-3.0\LibStub\LibStub.lua
+Libs\LibSharedScrollsNetwork-3.0\LibSharedScrollsNetwork-3.0.lua
 IllusoryBiasHub.lua
 ForeverPortInns.lua
 ForeverPortCore.lua
